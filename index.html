@@ -188,24 +188,6 @@
 
       <div class="projects-grid" id="projects-grid">
 
-        <!-- Drone -->
-        <article class="card project reveal" data-cat="robotics automation">
-          <div class="icon-tile"><svg class="i"><use href="#i-plane"/></svg></div>
-          <h3>Autonomous Drone Mission Stack</h3>
-          <p class="desc">Autonomous drone mission system built on the PX4 flight stack. Built PX4 SITL from source, simulated multiple vehicle types across Gazebo worlds, connected QGroundControl over MAVLink, and integrated MAVROS with ROS 2 Humble. Wrote a ROS 2 mission-upload node in Python that pushes waypoint missions to the flight controller — once uploaded, the aircraft flies the route autonomously with no human input.</p>
-          <ul class="tags"><li>ROS 2</li><li>PX4</li><li>MAVLink</li><li>Gazebo</li><li>Python</li><li>Robotics</li></ul>
-          <div class="actions">
-            <button class="btn btn-ghost sm" data-case>
-              <svg class="i sm"><use href="#i-file"/></svg> Case Study
-            </button>
-          </div>
-          <template class="case">
-            <h4>Problem</h4><p>Autonomous flight systems require reliable coordination between simulation, flight-control software, ground-station tools, and mission code.</p>
-            <h4>What I did</h4><p>Built PX4 SITL from source, simulated multiple vehicle types across Gazebo worlds, connected QGroundControl over MAVLink, integrated MAVROS with ROS 2 Humble, and wrote a Python mission-upload node for waypoint missions.</p>
-            <h4>Result</h4><p>A complete simulated mission workflow where waypoint missions upload to the flight controller and the aircraft flies the route autonomously with no human input.</p>
-          </template>
-        </article>
-
         <!-- RoboILM -->
         <article class="card project reveal" data-cat="websites">
           <span class="badge-featured"><svg class="i xs"><use href="#i-star"/></svg> Featured</span>
@@ -227,12 +209,39 @@
           </template>
         </article>
 
+        <!-- Drone Mapping (CS 4800) -->
+        <article class="card project reveal" data-cat="robotics">
+          <span class="badge-featured"><svg class="i xs"><use href="#i-star"/></svg> Featured</span>
+          <div class="thumb"><img src="assets/img/drone-mapping.jpg" alt="Simulated drone camera and live 3D point-cloud map of a warehouse" loading="lazy" width="799" height="413"></div>
+          <h3>Drone Mapping &amp; Localization (UAV SLAM)</h3>
+          <p class="desc">A drone that builds a live 3D map of a warehouse while tracking its own position. Built by an 11-person Scrum team in CS 4800 Software Engineering, with sprints, in-person stand-ups and GitHub project boards. I worked on the design and implementation of the PX4, Gazebo, ROS 2 and RTAB-Map stack. In scripted test flights, the map stayed within 0.25 m of the drone's true path, and all 4 runs passed.</p>
+          <ul class="tags"><li>ROS 2</li><li>PX4</li><li>Gazebo</li><li>SLAM</li><li>RTAB-Map</li><li>Scrum</li></ul>
+          <div class="actions">
+            <a class="btn btn-primary sm" href="https://www.youtube.com/watch?v=2Wa2oPD1i-g" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-external"/></svg> Demo Video</a>
+            <a class="btn btn-ghost sm" href="https://github.com/ArnavSingh121/Proj_1" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-github"/></svg> GitHub</a>
+            <button class="btn btn-ghost sm" data-case><svg class="i sm"><use href="#i-file"/></svg> Case Study</button>
+          </div>
+          <template class="case">
+            <h4>Problem</h4><p>Indoors there is no GPS. To fly safely in a warehouse, a drone has to work out where it is and map what is around it at the same time.</p>
+            <h4>How it works</h4><p>PX4 and Gazebo Harmonic simulate the drone's flight, depth camera, IMU and lidar. A bridge turns that into ROS 2 topics, and RTAB-Map (RGB-D SLAM) tracks the drone's position and builds 2D, 3D point-cloud and OctoMap maps. On the real drone, a Jetson runs the same mapping with a Stereolabs ZED camera.</p>
+            <img src="assets/img/drone-octomap.jpg" alt="OctoMap of the warehouse built from a flight" loading="lazy">
+            <h4>Team &amp; process</h4><p>11 people working in Scrum with sprints, in-person stand-ups, Discord check-ins and GitHub project boards. I was on design and implementation. We fixed the toolchain versions so every teammate's machine ran the same setup, and found workarounds for laptops without an NVIDIA GPU.</p>
+            <h4>Result</h4>
+            <img src="assets/img/drone-results.jpg" alt="Sim flights scored against ground truth: 4 of 4 runs pass" loading="lazy">
+            <p>Every simulated flight is scored automatically against ground truth. In 4 of 4 runs the map error stayed between 0.13 and 0.25 m (limit 0.35 m), with 99% of camera frames tracked. A flight recorder saves each flight and its map for replay.</p>
+            <div class="modal-links">
+              <a class="btn btn-primary sm" href="https://www.youtube.com/watch?v=2Wa2oPD1i-g" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-external"/></svg> Demo Video</a>
+              <a class="btn btn-ghost sm" href="https://github.com/ArnavSingh121/Proj_1" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-github"/></svg> GitHub</a>
+            </div>
+          </template>
+        </article>
+
         <!-- Spot -->
         <article class="card project reveal" data-cat="robotics data">
           <span class="badge-featured"><svg class="i xs"><use href="#i-star"/></svg> Featured</span>
-          <div class="thumb"><img src="assets/img/spot.jpg" alt="Whiteboard detection results on real classroom photos" loading="lazy" width="1276" height="715"></div>
+          <div class="thumb"><img src="assets/img/spot-live.jpg" alt="Spot's camera view with the whiteboard detected live" loading="lazy" width="580" height="462"></div>
           <h3>Spot Reads the Board</h3>
-          <p class="desc">Computer vision pipeline that lets a Boston Dynamics Spot robot find a classroom whiteboard, flatten it to a straight-on view, fix the lighting, and read the writing with OCR. Team project for CS 4190 Computer Vision at Cal Poly Pomona; I set up the project and built the whiteboard detector, test-photo generator, and evaluator.</p>
+          <p class="desc">I helped teach a Boston Dynamics Spot robot to read a whiteboard. Through its own camera, Spot finds the board, flattens it, cleans up the glare and reads the writing with OCR. Built by a 5-person team in CS 4190 Computer Vision. I built the core board detector, which found the board in 15 of 16 test shots, plus the test generator and the scoring tool the team used to compare every approach.</p>
           <ul class="tags"><li>Computer Vision</li><li>Python</li><li>OpenCV</li><li>YOLOv8</li><li>OCR</li><li>Robotics</li></ul>
           <div class="actions">
             <a class="btn btn-primary sm" href="https://drive.google.com/file/d/1bykgLJWXtbQPesSHDFlup8vyMRNY3q08/view" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-external"/></svg> Demo Video</a>
@@ -244,6 +253,8 @@
             <h4>How it works</h4>
             <img src="assets/img/spot-pipeline.jpg" alt="Pipeline steps: find the board, flatten, fix lighting, find writing" loading="lazy">
             <p>Camera frame → find the board (edges, contours, and the whitest four-sided shape, with an optional YOLOv8 model) → flatten it with a homography warp → remove uneven lighting → find lines of writing → read them with Tesseract OCR.</p>
+            <h4>On Spot</h4>
+            <img src="assets/img/spot.jpg" alt="Starter vs Mazen's detector vs final version on real classroom photos" loading="lazy">
             <h4>What I did</h4><p>Set up the repo and the shared starter pipeline, wrote a generator that renders test photos with known corners so every step can be scored exactly, wrote the evaluator, and built the whitest-shape detector.</p>
             <h4>Result</h4><p>My detector found the board in 15 of 16 test photos (30 of 32 unseen ones), up from 11 of 16 for the starter. The team's final version found it in 17 of 19 real classroom photos, and board detection runs live on Spot's camera. Glass boards with ceiling glare still fail.</p>
             <div class="modal-links">
@@ -258,7 +269,7 @@
           <span class="badge-featured"><svg class="i xs"><use href="#i-star"/></svg> Featured</span>
           <div class="thumb"><img src="assets/img/roboilm-app.jpg" alt="Roboilm app on Google Play" loading="lazy" width="1024" height="500"></div>
           <h3>RoboILM App + ESP32 Robot</h3>
-          <p class="desc">Android app, live on Google Play, where kids follow robot-building lessons, build along in 3D, take quizzes, play games, and code their robot with drag-and-drop blocks. The blocks run on an ESP32 "brain" over Bluetooth, using MicroPython firmware I wrote. Teachers manage their classes in the app.</p>
+          <p class="desc">Kids drag code blocks on a phone, and a real robot moves. I built the whole chain: a Flutter app live on Google Play, with lessons, 3D build-alongs, quizzes, games and a teacher dashboard, plus the MicroPython firmware on the ESP32 that runs the kids' code over Bluetooth and installs safe over-the-air updates.</p>
           <ul class="tags"><li>Flutter</li><li>Dart</li><li>Supabase</li><li>MicroPython</li><li>ESP32</li><li>Bluetooth LE</li></ul>
           <div class="actions">
             <a class="btn btn-primary sm" href="https://play.google.com/store/apps/details?id=com.roboilm.app" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-external"/></svg> Google Play</a>
@@ -296,9 +307,10 @@ class Link:
         <article class="card project reveal" data-cat="backend">
           <div class="thumb"><img src="assets/img/llm-gateway.jpg" alt="LLM Gateway one-pager" loading="lazy" width="1600" height="900"></div>
           <h3>LLM Gateway</h3>
-          <p class="desc">One REST API in front of several AI models. It checks API keys, limits requests per minute, stops callers who hit their budget, caches repeated prompts, routes each prompt to the cheapest, fastest, or best model, and falls back when a model is down. Built with 10 design patterns and 75 automated tests.</p>
+          <p class="desc">One API in front of many AI models. For each request, it picks the cheapest, fastest or smartest model, switches to another one automatically when a model goes down, and enforces API keys, rate limits and spending budgets. Built in Java 25 and Spring Boot 4 with 10 design patterns and 75 automated tests.</p>
           <ul class="tags"><li>Java</li><li>Spring Boot</li><li>REST API</li><li>Design Patterns</li><li>JUnit</li></ul>
           <div class="actions">
+            <a class="btn btn-primary sm" href="https://www.youtube.com/watch?v=VEWCxfhH6o8" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-external"/></svg> Video</a>
             <a class="btn btn-ghost sm" href="https://github.com/Mazenfraihat/llm-gateway" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-github"/></svg> GitHub</a>
             <button class="btn btn-ghost sm" data-case><svg class="i sm"><use href="#i-file"/></svg> Case Study</button>
           </div>
@@ -308,6 +320,7 @@ class Link:
             <h4>What I did</h4><p>Designed and built it in Java 25 and Spring Boot 4 with clean layers (web, application, domain, infrastructure) and 10 design patterns, including Chain of Responsibility, Strategy, Adapter, Decorator, Proxy, and Observer. Wrote the OpenAPI contract and UML diagrams.</p>
             <h4>Result</h4><p>4 REST endpoints, 3 routing strategies, and 75 passing tests, with one acceptance test per requirement.</p>
             <div class="modal-links">
+              <a class="btn btn-primary sm" href="https://www.youtube.com/watch?v=VEWCxfhH6o8" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-external"/></svg> Video</a>
               <a class="btn btn-ghost sm" href="https://github.com/Mazenfraihat/llm-gateway" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-github"/></svg> GitHub</a>
             </div>
           </template>
@@ -317,9 +330,10 @@ class Link:
         <article class="card project reveal" data-cat="backend">
           <div class="icon-tile"><svg class="i"><use href="#i-cpu"/></svg></div>
           <h3>Oudluxe Commerce — Order &amp; Inventory Microservices</h3>
-          <p class="desc">Backend for my fragrance brand, Oudluxe, built as three Spring Boot microservices that talk through Kafka events. It takes orders from the online store, market booths, and wholesale, reserves stock so a bottle is never sold twice, prices orders in USD, JOD, and AED, and alerts me when a scent runs low.</p>
+          <p class="desc">Backend that makes sure my fragrance brand never sells the same bottle twice. Three Spring Boot microservices talk over Kafka to take orders from the web store, market booths and wholesale. They reserve stock all at once, price orders in USD, JOD and AED, and alert me when a scent runs low. 154 tests, including one where two buyers race for the last bottle and exactly one wins.</p>
           <ul class="tags"><li>Java</li><li>Spring Boot</li><li>Kafka</li><li>Microservices</li><li>Docker</li><li>JUnit</li></ul>
           <div class="actions">
+            <a class="btn btn-primary sm" href="https://www.youtube.com/watch?v=VEWCxfhH6o8" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-external"/></svg> Video</a>
             <a class="btn btn-ghost sm" href="https://github.com/Mazenfraihat/oudluxe-commerce" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-github"/></svg> GitHub</a>
             <button class="btn btn-ghost sm" data-case><svg class="i sm"><use href="#i-file"/></svg> Case Study</button>
           </div>
@@ -331,8 +345,27 @@ class Link:
             <h4>What I did</h4><p>Built the three services, the Kafka event contracts, channel pricing, and live currency conversion with a 1-hour cache and a fallback when the rate API is down. Added a Hostinger store webhook and a demo script.</p>
             <h4>Result</h4><p>154 passing tests, including end-to-end tests on an embedded Kafka and a test where two orders race for the last bottle and exactly one wins.</p>
             <div class="modal-links">
+              <a class="btn btn-primary sm" href="https://www.youtube.com/watch?v=VEWCxfhH6o8" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-external"/></svg> Video</a>
               <a class="btn btn-ghost sm" href="https://github.com/Mazenfraihat/oudluxe-commerce" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-github"/></svg> GitHub</a>
             </div>
+          </template>
+        </article>
+
+        <!-- Drone -->
+        <article class="card project reveal" data-cat="robotics automation">
+          <div class="icon-tile"><svg class="i"><use href="#i-plane"/></svg></div>
+          <h3>Autonomous Drone Missions (PX4 + ROS 2)</h3>
+          <p class="desc">Autonomous drone mission system built on the PX4 flight stack. Built PX4 SITL from source, simulated multiple vehicle types across Gazebo worlds, connected QGroundControl over MAVLink, and integrated MAVROS with ROS 2 Humble. Wrote a ROS 2 mission-upload node in Python that pushes waypoint missions to the flight controller — once uploaded, the aircraft flies the route autonomously with no human input.</p>
+          <ul class="tags"><li>ROS 2</li><li>PX4</li><li>MAVLink</li><li>Gazebo</li><li>Python</li><li>Robotics</li></ul>
+          <div class="actions">
+            <button class="btn btn-ghost sm" data-case>
+              <svg class="i sm"><use href="#i-file"/></svg> Case Study
+            </button>
+          </div>
+          <template class="case">
+            <h4>Problem</h4><p>Autonomous flight systems require reliable coordination between simulation, flight-control software, ground-station tools, and mission code.</p>
+            <h4>What I did</h4><p>Built PX4 SITL from source, simulated multiple vehicle types across Gazebo worlds, connected QGroundControl over MAVLink, integrated MAVROS with ROS 2 Humble, and wrote a Python mission-upload node for waypoint missions.</p>
+            <h4>Result</h4><p>A complete simulated mission workflow where waypoint missions upload to the flight controller and the aircraft flies the route autonomously with no human input.</p>
           </template>
         </article>
 
