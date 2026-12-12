@@ -108,6 +108,8 @@
       });
     });
   });
+  var startBtn = document.querySelector('[data-filter].active');
+  if (startBtn && startBtn.dataset.filter !== 'all') startBtn.click();
 
   /* ---------- case study modal ---------- */
   var modal = document.getElementById('case-modal');
