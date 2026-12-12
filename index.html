@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=5">
 
   <!-- Set theme before paint (no flash) -->
   <script>
@@ -137,7 +137,7 @@
       </div>
       <div class="hero-side reveal">
         <div class="photo-frame">
-          <img src="assets/img/profile.png" alt="Mazen Fraihat" width="320" height="320" fetchpriority="high">
+          <img src="assets/img/profile.png?v=5" alt="Mazen Fraihat" width="320" height="320" fetchpriority="high">
         </div>
         <p class="location"><svg class="i sm"><use href="#i-pin"/></svg> Based in Rancho Cucamonga, California</p>
         <div class="hero-ctas">
@@ -166,7 +166,7 @@
       </div>
 
       <div class="center reveal">
-        <a href="Mazen_Fraihat_Resume.pdf" class="btn btn-primary" download><svg class="i sm"><use href="#i-download"/></svg> Download Resume</a>
+        <a href="Mazen_Fraihat_Resume.pdf?v=5" class="btn btn-primary" download><svg class="i sm"><use href="#i-download"/></svg> Download Resume</a>
       </div>
     </div>
   </section>
@@ -190,7 +190,7 @@
         <!-- RoboILM -->
         <article class="card project reveal" data-cat="featured web software">
           <span class="badge-featured"><svg class="i xs"><use href="#i-star"/></svg> Featured</span>
-          <div class="thumb"><img src="assets/img/roboilm.png" alt="RoboILM platform homepage" loading="lazy" width="1470" height="956"></div>
+          <div class="thumb"><img src="assets/img/roboilm.png?v=5" alt="RoboILM platform homepage" loading="lazy" width="1470" height="956"></div>
           <h3>RoboILM</h3>
           <p class="desc">Founder &amp; Lead Engineer — Live full-stack STEAM education platform serving 150+ students across 7 locations in the U.S. and Jordan. Admin and student dashboards, enrollment, payment processing, custom CRM, auto-grading, analytics, secure authentication, and a full robotics curriculum for kids written from scratch — built end-to-end from frontend to SSH-secured deployment.</p>
           <ul class="tags"><li>Full-Stack</li><li>EdTech</li><li>SaaS</li><li>Dashboard</li></ul>
@@ -211,7 +211,7 @@
         <!-- Drone Mapping -->
         <article class="card project reveal" data-cat="featured robotics">
           <span class="badge-featured"><svg class="i xs"><use href="#i-star"/></svg> Featured</span>
-          <div class="thumb"><img src="assets/img/drone-mapping.jpg" alt="Simulated drone camera and live 3D point-cloud map of a warehouse" loading="lazy" width="799" height="413"></div>
+          <div class="thumb"><img src="assets/img/drone-mapping.jpg?v=5" alt="Simulated drone camera and live 3D point-cloud map of a warehouse" loading="lazy" width="799" height="413"></div>
           <h3>Drone Mapping &amp; Localization (UAV SLAM)</h3>
           <p class="desc">A drone that builds a live 3D map of a warehouse while tracking its own position. Built by an 11-person Scrum team with sprints, in-person stand-ups and GitHub project boards. I worked on the design and implementation of the PX4, Gazebo, ROS 2 and RTAB-Map stack. In scripted test flights, the map stayed within 0.25 m of the drone's true path, and all 4 runs passed.</p>
           <ul class="tags"><li>ROS 2</li><li>PX4</li><li>Gazebo</li><li>SLAM</li><li>RTAB-Map</li><li>Scrum</li></ul>
@@ -223,10 +223,10 @@
           <template class="case">
             <h4>Problem</h4><p>Indoors there is no GPS. To fly safely in a warehouse, a drone has to work out where it is and map what is around it at the same time.</p>
             <h4>How it works</h4><p>PX4 and Gazebo Harmonic simulate the drone's flight, depth camera, IMU and lidar. A bridge turns that into ROS 2 topics, and RTAB-Map (RGB-D SLAM) tracks the drone's position and builds 2D, 3D point-cloud and OctoMap maps. On the real drone, a Jetson runs the same mapping with a Stereolabs ZED camera.</p>
-            <img src="assets/img/drone-octomap.jpg" alt="OctoMap of the warehouse built from a flight" loading="lazy">
+            <img src="assets/img/drone-octomap.jpg?v=5" alt="OctoMap of the warehouse built from a flight" loading="lazy">
             <h4>Team &amp; process</h4><p>11 people working in Scrum with sprints, in-person stand-ups, Discord check-ins and GitHub project boards. I was on design and implementation. We fixed the toolchain versions so every teammate's machine ran the same setup, and found workarounds for laptops without an NVIDIA GPU.</p>
             <h4>Result</h4>
-            <img src="assets/img/drone-results.jpg" alt="Sim flights scored against ground truth: 4 of 4 runs pass" loading="lazy">
+            <img src="assets/img/drone-results.jpg?v=5" alt="Sim flights scored against ground truth: 4 of 4 runs pass" loading="lazy">
             <p>Every simulated flight is scored automatically against ground truth. In 4 of 4 runs the map error stayed between 0.13 and 0.25 m (limit 0.35 m), with 99% of camera frames tracked. A flight recorder saves each flight and its map for replay.</p>
             <h4>Before this</h4><p>I built PX4 from source, flew different vehicle types in Gazebo, and wrote a ROS 2 node in Python that uploads waypoint missions to the flight controller. Once a mission is uploaded, the drone flies the route on its own.</p>
             <div class="modal-links">
@@ -239,7 +239,7 @@
         <!-- Spot -->
         <article class="card project reveal" data-cat="featured robotics ai">
           <span class="badge-featured"><svg class="i xs"><use href="#i-star"/></svg> Featured</span>
-          <div class="thumb"><img src="assets/img/spot-robot.jpg" alt="Boston Dynamics Spot robot in a classroom" loading="lazy" width="560" height="315"></div>
+          <div class="thumb"><img src="assets/img/spot-robot.jpg?v=5" alt="Boston Dynamics Spot robot in a classroom" loading="lazy" width="560" height="315"></div>
           <h3>Spot Reads the Board</h3>
           <p class="desc">I helped teach a Boston Dynamics Spot robot to read a whiteboard. Through its own camera, Spot finds the board, flattens it, cleans up the glare and reads the writing with OCR. Built with a team of 5. I built the core board detector, which found the board in 15 of 16 test shots, plus the test generator and the scoring tool the team used to compare every approach.</p>
           <ul class="tags"><li>Computer Vision</li><li>Python</li><li>OpenCV</li><li>YOLOv8</li><li>OCR</li><li>Robotics</li></ul>
@@ -251,14 +251,14 @@
           <template class="case">
             <h4>Problem</h4><p>A robot walking into a classroom sees the whiteboard at an angle, under uneven light, next to walls, screens, and windows that are also white. It needs to find the board and read it on its own.</p>
             <h4>How it works</h4>
-            <img src="assets/img/spot-pipeline.jpg" alt="Pipeline steps: find the board, flatten, fix lighting, find writing" loading="lazy">
+            <img src="assets/img/spot-pipeline.jpg?v=5" alt="Pipeline steps: find the board, flatten, fix lighting, find writing" loading="lazy">
             <p>Camera frame → find the board (edges, contours, and the whitest four-sided shape, with an optional YOLOv8 model) → flatten it with a homography warp → remove uneven lighting → find lines of writing → read them with Tesseract OCR.</p>
             <h4>The robot</h4>
-            <img src="assets/img/spot-robot.jpg" alt="Boston Dynamics Spot robot in a classroom" loading="lazy">
+            <img src="assets/img/spot-robot.jpg?v=5" alt="Boston Dynamics Spot robot in a classroom" loading="lazy">
             <h4>Live on Spot's camera</h4>
-            <img src="assets/img/spot-live.jpg" alt="Spot's camera view with the whiteboard detected and Hello World written on it" loading="lazy">
+            <img src="assets/img/spot-live.jpg?v=5" alt="Spot's camera view with the whiteboard detected and Hello World written on it" loading="lazy">
             <h4>Tested on real classrooms</h4>
-            <img src="assets/img/spot.jpg" alt="Starter vs Mazen's detector vs final version on real classroom photos" loading="lazy">
+            <img src="assets/img/spot.jpg?v=5" alt="Starter vs Mazen's detector vs final version on real classroom photos" loading="lazy">
             <h4>What I did</h4><p>Set up the repo and the shared starter pipeline, wrote a generator that renders test photos with known corners so every step can be scored exactly, wrote the evaluator, and built the whitest-shape detector.</p>
             <h4>Result</h4><p>My detector found the board in 15 of 16 test photos (30 of 32 unseen ones), up from 11 of 16 for the starter. The team's final version found it in 17 of 19 real classroom photos, and board detection runs live on Spot's camera. Glass boards with ceiling glare still fail.</p>
             <div class="modal-links">
@@ -271,7 +271,7 @@
         <!-- RoboILM App -->
         <article class="card project reveal" data-cat="featured robotics software">
           <span class="badge-featured"><svg class="i xs"><use href="#i-star"/></svg> Featured</span>
-          <div class="thumb"><img src="assets/img/cover-roboilm-app.jpg" alt="RoboILM app block-coding screen, 3D build and ESP32 firmware" loading="lazy" width="1280" height="720"></div>
+          <div class="thumb"><img src="assets/img/cover-roboilm-app.jpg?v=5" alt="RoboILM app block-coding screen, 3D build and ESP32 firmware" loading="lazy" width="1280" height="720"></div>
           <h3>RoboILM App + ESP32 Robot</h3>
           <p class="desc">Kids drag code blocks on a phone, and a real robot moves. I built the whole chain: a Flutter app live on Google Play, with lessons, 3D build-alongs, quizzes, games and a teacher dashboard, plus the MicroPython firmware on the ESP32 that runs the kids' code over Bluetooth and installs safe over-the-air updates.</p>
           <ul class="tags"><li>Flutter</li><li>Dart</li><li>Supabase</li><li>MicroPython</li><li>ESP32</li><li>Bluetooth LE</li></ul>
@@ -283,7 +283,7 @@
           <template class="case">
             <h4>Problem</h4><p>Kids in RoboILM classes needed one place to follow lessons and then actually program a real robot, without typing code or installing anything on a laptop.</p>
             <h4>The app</h4>
-            <img src="assets/img/roboilm-app-screens.jpg" alt="App screens: block coding, lesson path, 3D build, game" loading="lazy">
+            <img src="assets/img/roboilm-app-screens.jpg?v=5" alt="App screens: block coding, lesson path, 3D build, game" loading="lazy">
             <p>Built in Flutter with Riverpod and Supabase. It has lesson paths, 3D step-by-step builds, quizzes, mini-games, Blockly block coding, and a teacher dashboard with class join codes. Lessons are bundled so the app works offline.</p>
             <h4>The firmware</h4><p>MicroPython on the ESP32. The app sends code over a Bluetooth UART link; the board runs it and can stop instantly mid-program. Updates install over Bluetooth into two slots (A/B), so a bad update rolls back. One script flashes a whole batch of kit boards.</p>
 <pre><code># rb_ble.py - Bluetooth link between the app and the robot
@@ -302,9 +302,9 @@ class Link:
         for i in range(0, len(data), 20):  # BLE packets are 20 bytes
             self._ble.gatts_notify(self.conn, self._tx, data[i:i + 20])</code></pre>
             <h4>The robot (prototype)</h4>
-            <img src="assets/img/roboilm-robot-layout.jpg" alt="Roboilm robot layout: brain board, battery, encoder motors, sensors and LEGO-hole chassis" loading="lazy">
+            <img src="assets/img/roboilm-robot-layout.jpg?v=5" alt="Roboilm robot layout: brain board, battery, encoder motors, sensors and LEGO-hole chassis" loading="lazy">
             <p>I'm designing my own robot around a custom RoboILM brain board (ESP32-S3, now on rev 2) with a motor driver, gyroscope, RGB LED and buzzer. The body is 3D-printed: a chassis with LEGO Technic holes so kids can add their own builds, motor clamps, a top cover and a mascot face over the distance sensor.</p>
-            <img src="assets/img/roboilm-3d-parts.jpg" alt="3D-printed parts: chassis, top cover and mascot face" loading="lazy">
+            <img src="assets/img/roboilm-3d-parts.jpg?v=5" alt="3D-printed parts: chassis, top cover and mascot face" loading="lazy">
             <h4>Result</h4><p>Version 1.0.2 is live on Google Play, and the firmware runs on the kit boards. The custom board and 3D-printed body are still prototypes.</p>
             <div class="modal-links">
               <a class="btn btn-primary sm" href="https://play.google.com/store/apps/details?id=com.roboilm.app" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-external"/></svg> Google Play</a>
@@ -316,7 +316,7 @@ class Link:
         <!-- LLM Gateway -->
         <article class="card project reveal" data-cat="featured software ai">
           <span class="badge-featured"><svg class="i xs"><use href="#i-star"/></svg> Featured</span>
-          <div class="thumb"><img src="assets/img/llm-gateway.jpg" alt="LLM Gateway one-pager" loading="lazy" width="1600" height="900"></div>
+          <div class="thumb"><img src="assets/img/llm-gateway.jpg?v=5" alt="LLM Gateway one-pager" loading="lazy" width="1600" height="900"></div>
           <h3>LLM Gateway</h3>
           <p class="desc">One API in front of many AI models. For each request, it picks the cheapest, fastest or smartest model, switches to another one automatically when a model goes down, and enforces API keys, rate limits and spending budgets. Built in Java 25 and Spring Boot 4 with 10 design patterns and 75 automated tests.</p>
           <ul class="tags"><li>Java</li><li>Spring Boot</li><li>REST API</li><li>Design Patterns</li><li>JUnit</li></ul>
@@ -340,7 +340,7 @@ class Link:
         <!-- Oudluxe Commerce -->
         <article class="card project reveal" data-cat="featured software">
           <span class="badge-featured"><svg class="i xs"><use href="#i-star"/></svg> Featured</span>
-          <div class="thumb"><img src="assets/img/oudluxe-commerce-code.jpg" alt="Race-condition test: two buyers, one bottle, exactly one wins; 154 tests passing" loading="lazy" width="1280" height="720"></div>
+          <div class="thumb"><img src="assets/img/oudluxe-commerce-code.jpg?v=5" alt="Race-condition test: two buyers, one bottle, exactly one wins; 154 tests passing" loading="lazy" width="1280" height="720"></div>
           <h3>Oudluxe Commerce — Order &amp; Inventory Microservices</h3>
           <p class="desc">Backend that makes sure my fragrance brand never sells the same bottle twice. Three Spring Boot microservices talk over Kafka to take orders from the web store, market booths and wholesale. They reserve stock all at once, price orders in USD, JOD and AED, and alert me when a scent runs low. 154 tests, including one where two buyers race for the last bottle and exactly one wins.</p>
           <ul class="tags"><li>Java</li><li>Spring Boot</li><li>Kafka</li><li>Microservices</li><li>Docker</li><li>JUnit</li></ul>
@@ -350,11 +350,11 @@ class Link:
             <button class="btn btn-ghost sm" data-case><svg class="i sm"><use href="#i-file"/></svg> Case Study</button>
           </div>
           <template class="case">
-            <img src="assets/img/oudluxe-bottles.jpg" alt="Oudluxe perfume bottles" loading="lazy">
-            <img src="assets/img/cover-oudluxe-commerce.jpg" alt="Oudluxe Commerce overview: order flow across three microservices" loading="lazy">
+            <img src="assets/img/oudluxe-bottles.jpg?v=5" alt="Oudluxe perfume bottles" loading="lazy">
+            <img src="assets/img/cover-oudluxe-commerce.jpg?v=5" alt="Oudluxe Commerce overview: order flow across three microservices" loading="lazy">
             <h4>Problem</h4><p>Oudluxe sells from one stock through three channels. When each channel tracks stock on its own, the same bottle can be sold twice, wholesale prices are done by hand, and low stock is noticed too late.</p>
             <h4>How it works</h4>
-            <img src="assets/img/oudluxe-commerce-flow.jpg" alt="Sequence diagram of placing an order end to end" loading="lazy">
+            <img src="assets/img/oudluxe-commerce-flow.jpg?v=5" alt="Sequence diagram of placing an order end to end" loading="lazy">
             <p>The order service accepts an order and publishes an event. The inventory service reserves every item at once (all or nothing) and replies. The order is then confirmed or rejected, and the notification service tells the customer and owner. Each service owns its own data and keeps working if another one is down.</p>
             <h4>What I did</h4><p>Built the three services, the Kafka event contracts, channel pricing, and live currency conversion with a 1-hour cache and a fallback when the rate API is down. Added a Hostinger store webhook and a demo script.</p>
             <h4>Result</h4><p>154 passing tests, including end-to-end tests on an embedded Kafka and a test where two orders race for the last bottle and exactly one wins.</p>
@@ -367,7 +367,7 @@ class Link:
 
         <!-- AI study -->
         <article class="card project reveal" data-cat="ai">
-          <div class="thumb"><img src="assets/img/ai-verify-gpa.jpg" alt="Chart: students who never verify AI answers have the lowest GPA" loading="lazy" width="1500" height="900"></div>
+          <div class="thumb"><img src="assets/img/ai-verify-gpa.jpg?v=5" alt="Chart: students who never verify AI answers have the lowest GPA" loading="lazy" width="1500" height="900"></div>
           <h3>AI-Assisted Learning &amp; Student Performance — ML Study</h3>
           <p class="desc">End-to-end machine learning study examining how AI usage patterns relate to student academic performance. Designed the survey, collecting data from students worldwide; building the full pipeline — cleaning, exploratory analysis, and regression, random forest, and XGBoost models. Findings published through a video series.</p>
           <ul class="tags"><li>Machine Learning</li><li>Python</li><li>Data Analysis</li><li>Research</li></ul>
@@ -384,7 +384,7 @@ class Link:
 
         <!-- Data & Automation -->
         <article class="card project reveal" data-cat="ai software">
-          <div class="thumb"><img src="assets/img/data-automation.png" alt="Data and automation workflow visualization" loading="lazy" width="1408" height="768"></div>
+          <div class="thumb"><img src="assets/img/data-automation.png?v=5" alt="Data and automation workflow visualization" loading="lazy" width="1408" height="768"></div>
           <h3>Data &amp; Automation Systems</h3>
           <p class="desc">Built automated email workflows and managed a 6,000+ record client database at West Covina Pain Management Center. Replaced a manual weekly outreach process with an automated reminder system, cutting the work from hours to seconds, and maintained data accuracy and consistency through structured entry and ongoing quality checks.</p>
           <ul class="tags"><li>Automation</li><li>Data Management</li><li>Email Workflow</li><li>Data Quality</li></ul>
@@ -400,7 +400,7 @@ class Link:
 
         <!-- Client websites -->
         <article class="card project reveal" data-cat="web">
-          <div class="thumb"><img src="assets/img/cover-client-sites.jpg" alt="Four live client and product websites" loading="lazy" width="1280" height="720"></div>
+          <div class="thumb"><img src="assets/img/cover-client-sites.jpg?v=5" alt="Four live client and product websites" loading="lazy" width="1280" height="720"></div>
           <h3>Client &amp; Product Websites</h3>
           <p class="desc">Four live websites for real businesses: a private school, a car dealership, a mobile detailing service and my own fragrance brand. I took each one from design to launch, including the build, deployment, custom domain and SSL.</p>
           <ul class="tags"><li>Web Development</li><li>UI/UX</li><li>E-commerce</li><li>SEO</li><li>Deployment</li></ul>
@@ -414,19 +414,19 @@ class Link:
           <template class="case">
             <h4>Problem</h4><p>Small businesses need websites that look trustworthy, load fast, show up in search, and keep working after launch.</p>
             <h4>Oudluxe</h4>
-            <img src="assets/img/site-oudluxe.jpg" alt="Oudluxe homepage" loading="lazy">
+            <img src="assets/img/site-oudluxe.jpg?v=5" alt="Oudluxe homepage" loading="lazy">
             <p>E-commerce store for my own Arabian fragrance brand. I built the item, pricing and inventory dashboard myself on Supabase. <em>Hostinger · Supabase</em></p>
             <div class="modal-links" style="margin-top:8px;padding-top:0;border-top:0"><a class="btn btn-ghost sm" href="https://oudluxe.com/" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-external"/></svg> Visit oudluxe.com</a></div>
             <h4>MLC School</h4>
-            <img src="assets/img/site-mlc.jpg" alt="MLC School homepage" loading="lazy">
+            <img src="assets/img/site-mlc.jpg?v=5" alt="MLC School homepage" loading="lazy">
             <p>Website for a K–8 private school, with programs, enrollment, events and donations. <em>Website build · deployment</em></p>
             <div class="modal-links" style="margin-top:8px;padding-top:0;border-top:0"><a class="btn btn-ghost sm" href="https://mlcschool.net/" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-external"/></svg> Visit mlcschool.net</a></div>
             <h4>Auto Glo Mobile Detailing</h4>
-            <img src="assets/img/site-autoglo.jpg" alt="Auto Glo Mobile Detailing homepage" loading="lazy">
+            <img src="assets/img/site-autoglo.jpg?v=5" alt="Auto Glo Mobile Detailing homepage" loading="lazy">
             <p>Booking-focused site for a mobile car detailing business, with services, reviews and quotes. <em>Next.js · TypeScript · Tailwind CSS</em></p>
             <div class="modal-links" style="margin-top:8px;padding-top:0;border-top:0"><a class="btn btn-ghost sm" href="https://detailingautoglo.com/" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-external"/></svg> Visit detailingautoglo.com</a></div>
             <h4>786 Habibis Auto</h4>
-            <img src="assets/img/site-habibi.jpg" alt="786 Habibis Auto homepage" loading="lazy">
+            <img src="assets/img/site-habibi.jpg?v=5" alt="786 Habibis Auto homepage" loading="lazy">
             <p>Website for a used-car dealership, with inventory listings and SEO. <em>HTML · CSS · JavaScript</em></p>
             <div class="modal-links" style="margin-top:8px;padding-top:0;border-top:0"><a class="btn btn-ghost sm" href="https://habibisauto.com/" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-external"/></svg> Visit habibisauto.com</a></div>
           </template>
@@ -434,7 +434,7 @@ class Link:
 
         <!-- BroncoBoard -->
         <article class="card project reveal" data-cat="web">
-          <div class="thumb"><img src="assets/img/bronco-real.jpg" alt="BroncoBoard job search screen" loading="lazy" width="1100" height="648"></div>
+          <div class="thumb"><img src="assets/img/bronco-real.jpg?v=5" alt="BroncoBoard job search screen" loading="lazy" width="1100" height="648"></div>
           <h3>BroncoBoard — Student Job Board</h3>
           <p class="desc">A job board made for Cal Poly Pomona students, built with a student team at the Software Engineering Association. Students see pay, job type and deadline up front, then apply and track their status. Recruiters post jobs and can accept, reject or interview applicants.</p>
           <ul class="tags"><li>Front End</li><li>HTML / CSS / JS</li><li>Tailwind CSS</li><li>Git</li><li>Team Project</li></ul>
@@ -445,7 +445,7 @@ class Link:
           <template class="case">
             <h4>Problem</h4><p>Students need one place to find jobs with the pay, role, job type and deadline visible up front, so they can quickly find roles that fit their schedule and skills.</p>
             <h4>The app</h4>
-            <img src="assets/img/bronco-real.jpg" alt="BroncoBoard job search screen" loading="lazy">
+            <img src="assets/img/bronco-real.jpg?v=5" alt="BroncoBoard job search screen" loading="lazy">
             <p>A student side to search jobs, apply, cancel and track application status, and a recruiter portal to post jobs and review applicants: reject, request an interview, or accept with notes. I worked on the front end, built with HTML, CSS, JavaScript and Tailwind.</p>
             <h4>Team</h4><p>A student team project at Cal Poly Pomona's Software Engineering Association (SEA), using Git and GitHub to work together. The front end was deployed and working.</p>
             <div class="modal-links">
@@ -456,7 +456,7 @@ class Link:
 
         <!-- Linear Regression -->
         <article class="card project reveal" data-cat="ai">
-          <div class="thumb"><img src="assets/img/linear-regression.png" alt="Linear regression plot in R" loading="lazy" width="1068" height="938"></div>
+          <div class="thumb"><img src="assets/img/linear-regression.png?v=5" alt="Linear regression plot in R" loading="lazy" width="1068" height="938"></div>
           <h3>Linear Regression Analysis</h3>
           <p class="desc">Machine learning project analyzing relationships like Horsepower vs Engine Size using R with linear and quadratic model comparisons.</p>
           <ul class="tags"><li>R</li><li>Machine Learning</li><li>Data Analysis</li><li>Statistics</li></ul>
@@ -476,7 +476,7 @@ class Link:
 
         <!-- Automata -->
         <article class="card project reveal" data-cat="software">
-          <div class="thumb"><img src="assets/img/automata.png" alt="Automata recognizer terminal output" loading="lazy" width="1480" height="1058"></div>
+          <div class="thumb"><img src="assets/img/automata.png?v=5" alt="Automata recognizer terminal output" loading="lazy" width="1480" height="1058"></div>
           <h3>Automata Recognizer</h3>
           <p class="desc">Python implementation of automata theory with state transitions, file parsing, and acceptance testing for formal languages.</p>
           <ul class="tags"><li>Python</li><li>Automata</li><li>Formal Languages</li></ul>
@@ -615,7 +615,7 @@ class Link:
       <h2 class="section-title reveal">Education</h2>
       <div class="two-col">
         <div class="card edu reveal">
-          <img class="edu-logo" src="assets/img/cpp.jpeg" alt="Cal Poly Pomona logo" loading="lazy" width="56" height="56">
+          <img class="edu-logo" src="assets/img/cpp.jpeg?v=5" alt="Cal Poly Pomona logo" loading="lazy" width="56" height="56">
           <div>
             <h3>California State Polytechnic University, Pomona</h3>
             <p class="org">B.S. Computer Science</p>
@@ -624,7 +624,7 @@ class Link:
           </div>
         </div>
         <div class="card edu reveal">
-          <img class="edu-logo" src="assets/img/chaffey.png" alt="Chaffey College logo" loading="lazy" width="56" height="56">
+          <img class="edu-logo" src="assets/img/chaffey.png?v=5" alt="Chaffey College logo" loading="lazy" width="56" height="56">
           <div>
             <h3>Chaffey College</h3>
             <p class="org">Associate Degree</p>
@@ -676,7 +676,7 @@ class Link:
         <div class="contact-actions">
           <a class="btn btn-ghost bordered sm" href="https://www.linkedin.com/in/mazen-fraihat-905613293/" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-linkedin"/></svg> LinkedIn</a>
           <a class="btn btn-ghost bordered sm" href="https://github.com/Mazenfraihat" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-github"/></svg> GitHub</a>
-          <a class="btn btn-ghost bordered sm" href="Mazen_Fraihat_Resume.pdf" download><svg class="i sm"><use href="#i-download"/></svg> Download Resume</a>
+          <a class="btn btn-ghost bordered sm" href="Mazen_Fraihat_Resume.pdf?v=5" download><svg class="i sm"><use href="#i-download"/></svg> Download Resume</a>
         </div>
       </div>
     </div>
@@ -708,6 +708,6 @@ class Link:
   <div class="modal-body" id="modal-body"></div>
 </dialog>
 
-<script src="script.js?v=3" defer></script>
+<script src="script.js?v=5" defer></script>
 </body>
 </html>
