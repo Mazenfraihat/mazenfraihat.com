@@ -178,6 +178,8 @@
 
       <div class="filters reveal" role="tablist" aria-label="Filter projects">
         <button class="chip-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="chip-btn" data-filter="robotics" role="tab" aria-selected="false">Robotics</button>
+        <button class="chip-btn" data-filter="backend" role="tab" aria-selected="false">Backend</button>
         <button class="chip-btn" data-filter="websites" role="tab" aria-selected="false">Websites</button>
         <button class="chip-btn" data-filter="automation" role="tab" aria-selected="false">Automation</button>
         <button class="chip-btn" data-filter="data" role="tab" aria-selected="false">Data/ML</button>
@@ -187,8 +189,7 @@
       <div class="projects-grid" id="projects-grid">
 
         <!-- Drone -->
-        <article class="card project reveal" data-cat="automation">
-          <span class="badge-featured"><svg class="i xs"><use href="#i-star"/></svg> Featured</span>
+        <article class="card project reveal" data-cat="robotics automation">
           <div class="icon-tile"><svg class="i"><use href="#i-plane"/></svg></div>
           <h3>Autonomous Drone Mission Stack</h3>
           <p class="desc">Autonomous drone mission system built on the PX4 flight stack. Built PX4 SITL from source, simulated multiple vehicle types across Gazebo worlds, connected QGroundControl over MAVLink, and integrated MAVROS with ROS 2 Humble. Wrote a ROS 2 mission-upload node in Python that pushes waypoint missions to the flight controller — once uploaded, the aircraft flies the route autonomously with no human input.</p>
@@ -210,32 +211,139 @@
           <span class="badge-featured"><svg class="i xs"><use href="#i-star"/></svg> Featured</span>
           <div class="thumb"><img src="assets/img/roboilm.png" alt="RoboILM platform homepage" loading="lazy" width="1470" height="956"></div>
           <h3>RoboILM</h3>
-          <p class="desc">Founder &amp; Developer — Live full-stack STEAM education platform serving 150+ students across 7 locations in the U.S. and Jordan. Admin and student dashboards, enrollment, payment processing, custom CRM, auto-grading, analytics, secure authentication, and an entire K–6 robotics curriculum written from scratch — built end-to-end from frontend to SSH-secured deployment.</p>
+          <p class="desc">Founder &amp; Developer — Live full-stack STEAM education platform serving 150+ students across 7 locations in the U.S. and Jordan. Admin and student dashboards, enrollment, payment processing, custom CRM, auto-grading, analytics, secure authentication, and a full robotics curriculum for kids written from scratch — built end-to-end from frontend to SSH-secured deployment.</p>
           <ul class="tags"><li>Full-Stack</li><li>EdTech</li><li>SaaS</li><li>Dashboard</li></ul>
           <div class="actions">
             <a class="btn btn-primary sm" href="https://roboilm.com/" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-external"/></svg> Live Site</a>
-            <a class="btn btn-ghost sm" href="https://github.com/Mazenfraihat/RoboILM" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-github"/></svg> GitHub</a>
             <button class="btn btn-ghost sm" data-case><svg class="i sm"><use href="#i-file"/></svg> Case Study</button>
           </div>
           <template class="case">
             <h4>Problem</h4><p>Schools running hands-on STEAM programs lack structured systems for curriculum delivery, progress tracking, and operations, leading to fragmented workflows and limited visibility.</p>
-            <h4>What I did</h4><p>Built a full-stack platform integrating admin and student dashboards, content management (lessons, videos, slides), auto-grading, analytics, sales systems, authentication, and program-fit logic — designed, developed, and deployed end-to-end. Also wrote the entire K–6 robotics curriculum from scratch — lesson sequences, hardware labs, and assessments — now delivered across all 7 locations.</p>
+            <h4>What I did</h4><p>Built a full-stack platform integrating admin and student dashboards, content management (lessons, videos, slides), auto-grading, analytics, sales systems, authentication, and program-fit logic — designed, developed, and deployed end-to-end. Also wrote the full robotics curriculum for kids from scratch — lesson sequences, hardware labs, and assessments — now delivered across all 7 locations.</p>
             <h4>Result</h4><p>Delivered a live, production-ready system that centralizes operations into one platform, improves visibility across all users, and demonstrates complete ownership of full-stack product development.</p>
             <div class="modal-links">
               <a class="btn btn-primary sm" href="https://roboilm.com/" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-external"/></svg> Live Site</a>
-              <a class="btn btn-ghost sm" href="https://github.com/Mazenfraihat/RoboILM" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-github"/></svg> GitHub</a>
+            </div>
+          </template>
+        </article>
+
+        <!-- Spot -->
+        <article class="card project reveal" data-cat="robotics data">
+          <span class="badge-featured"><svg class="i xs"><use href="#i-star"/></svg> Featured</span>
+          <div class="thumb"><img src="assets/img/spot.jpg" alt="Whiteboard detection results on real classroom photos" loading="lazy" width="1276" height="715"></div>
+          <h3>Spot Reads the Board</h3>
+          <p class="desc">Computer vision pipeline that lets a Boston Dynamics Spot robot find a classroom whiteboard, flatten it to a straight-on view, fix the lighting, and read the writing with OCR. Team project for CS 4190 Computer Vision at Cal Poly Pomona; I set up the project and built the whiteboard detector, test-photo generator, and evaluator.</p>
+          <ul class="tags"><li>Computer Vision</li><li>Python</li><li>OpenCV</li><li>YOLOv8</li><li>OCR</li><li>Robotics</li></ul>
+          <div class="actions">
+            <a class="btn btn-primary sm" href="https://drive.google.com/file/d/1bykgLJWXtbQPesSHDFlup8vyMRNY3q08/view" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-external"/></svg> Demo Video</a>
+            <a class="btn btn-ghost sm" href="https://github.com/Mazenfraihat/spot-reads-the-board" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-github"/></svg> GitHub</a>
+            <button class="btn btn-ghost sm" data-case><svg class="i sm"><use href="#i-file"/></svg> Case Study</button>
+          </div>
+          <template class="case">
+            <h4>Problem</h4><p>A robot walking into a classroom sees the whiteboard at an angle, under uneven light, next to walls, screens, and windows that are also white. It needs to find the board and read it on its own.</p>
+            <h4>How it works</h4>
+            <img src="assets/img/spot-pipeline.jpg" alt="Pipeline steps: find the board, flatten, fix lighting, find writing" loading="lazy">
+            <p>Camera frame → find the board (edges, contours, and the whitest four-sided shape, with an optional YOLOv8 model) → flatten it with a homography warp → remove uneven lighting → find lines of writing → read them with Tesseract OCR.</p>
+            <h4>What I did</h4><p>Set up the repo and the shared starter pipeline, wrote a generator that renders test photos with known corners so every step can be scored exactly, wrote the evaluator, and built the whitest-shape detector.</p>
+            <h4>Result</h4><p>My detector found the board in 15 of 16 test photos (30 of 32 unseen ones), up from 11 of 16 for the starter. The team's final version found it in 17 of 19 real classroom photos, and board detection runs live on Spot's camera. Glass boards with ceiling glare still fail.</p>
+            <div class="modal-links">
+              <a class="btn btn-primary sm" href="https://drive.google.com/file/d/1bykgLJWXtbQPesSHDFlup8vyMRNY3q08/view" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-external"/></svg> Demo Video</a>
+              <a class="btn btn-ghost sm" href="https://github.com/Mazenfraihat/spot-reads-the-board" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-github"/></svg> GitHub</a>
+            </div>
+          </template>
+        </article>
+
+        <!-- RoboILM App -->
+        <article class="card project reveal" data-cat="robotics">
+          <span class="badge-featured"><svg class="i xs"><use href="#i-star"/></svg> Featured</span>
+          <div class="thumb"><img src="assets/img/roboilm-app.jpg" alt="Roboilm app on Google Play" loading="lazy" width="1024" height="500"></div>
+          <h3>RoboILM App + ESP32 Robot</h3>
+          <p class="desc">Android app, live on Google Play, where kids follow robot-building lessons, build along in 3D, take quizzes, play games, and code their robot with drag-and-drop blocks. The blocks run on an ESP32 "brain" over Bluetooth, using MicroPython firmware I wrote. Teachers manage their classes in the app.</p>
+          <ul class="tags"><li>Flutter</li><li>Dart</li><li>Supabase</li><li>MicroPython</li><li>ESP32</li><li>Bluetooth LE</li></ul>
+          <div class="actions">
+            <a class="btn btn-primary sm" href="https://play.google.com/store/apps/details?id=com.roboilm.app" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-external"/></svg> Google Play</a>
+            <button class="btn btn-ghost sm" data-case><svg class="i sm"><use href="#i-file"/></svg> Case Study</button>
+          </div>
+          <template class="case">
+            <h4>Problem</h4><p>Kids in RoboILM classes needed one place to follow lessons and then actually program a real robot, without typing code or installing anything on a laptop.</p>
+            <h4>The app</h4>
+            <img src="assets/img/roboilm-app-screens.jpg" alt="App screens: lesson path, 3D build, game, quiz" loading="lazy">
+            <p>Built in Flutter with Riverpod and Supabase. It has lesson paths, 3D step-by-step builds, quizzes, mini-games, Blockly block coding, and a teacher dashboard with class join codes. Lessons are bundled so the app works offline.</p>
+            <h4>The firmware</h4><p>MicroPython on the ESP32. The app sends code over a Bluetooth UART link; the board runs it and can stop instantly mid-program. Updates install over Bluetooth into two slots (A/B), so a bad update rolls back. One script flashes a whole batch of kit boards.</p>
+<pre><code># rb_ble.py - Bluetooth link between the app and the robot
+_UART = bluetooth.UUID("6E400001-B5A3-F393-E0A9-E50E24DCCA9E")
+
+class Link:
+    def __init__(self, name):
+        ble = bluetooth.BLE()
+        ble.active(True)
+        ble.config(gap_name=name)          # e.g. "Roboilm-03"
+        ((self._tx, self._rx),) = ble.gatts_register_services(((_UART, (_TXC, _RXC)),))
+        ble.irq(self._irq)
+
+    def send(self, msg):                   # board -> app
+        data = (msg + "\n").encode()
+        for i in range(0, len(data), 20):  # BLE packets are 20 bytes
+            self._ble.gatts_notify(self.conn, self._tx, data[i:i + 20])</code></pre>
+            <h4>Result</h4><p>Version 1.0.2 is live on Google Play, and the firmware runs on the kit boards. The 3D-designed robot body is still a prototype.</p>
+            <div class="modal-links">
+              <a class="btn btn-primary sm" href="https://play.google.com/store/apps/details?id=com.roboilm.app" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-external"/></svg> Google Play</a>
+            </div>
+          </template>
+        </article>
+
+        <!-- LLM Gateway -->
+        <article class="card project reveal" data-cat="backend">
+          <div class="thumb"><img src="assets/img/llm-gateway.jpg" alt="LLM Gateway one-pager" loading="lazy" width="1600" height="900"></div>
+          <h3>LLM Gateway</h3>
+          <p class="desc">One REST API in front of several AI models. It checks API keys, limits requests per minute, stops callers who hit their budget, caches repeated prompts, routes each prompt to the cheapest, fastest, or best model, and falls back when a model is down. Built with 10 design patterns and 75 automated tests.</p>
+          <ul class="tags"><li>Java</li><li>Spring Boot</li><li>REST API</li><li>Design Patterns</li><li>JUnit</li></ul>
+          <div class="actions">
+            <a class="btn btn-ghost sm" href="https://github.com/Mazenfraihat/llm-gateway" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-github"/></svg> GitHub</a>
+            <button class="btn btn-ghost sm" data-case><svg class="i sm"><use href="#i-file"/></svg> Case Study</button>
+          </div>
+          <template class="case">
+            <h4>Problem</h4><p>Apps that use AI call many providers, each with different prices, speeds, and outages. Every app ends up rebuilding the same keys, limits, caching, and fallback logic.</p>
+            <h4>How it works</h4><p>Each request passes through a chain of checks: API key → rate limit → budget → cache → routing. The router ranks models by cost, speed, or quality and skips any model that is down. Every call records its tokens and cost.</p>
+            <h4>What I did</h4><p>Designed and built it in Java 25 and Spring Boot 4 with clean layers (web, application, domain, infrastructure) and 10 design patterns, including Chain of Responsibility, Strategy, Adapter, Decorator, Proxy, and Observer. Wrote the OpenAPI contract and UML diagrams.</p>
+            <h4>Result</h4><p>4 REST endpoints, 3 routing strategies, and 75 passing tests, with one acceptance test per requirement.</p>
+            <div class="modal-links">
+              <a class="btn btn-ghost sm" href="https://github.com/Mazenfraihat/llm-gateway" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-github"/></svg> GitHub</a>
+            </div>
+          </template>
+        </article>
+
+        <!-- Oudluxe Commerce -->
+        <article class="card project reveal" data-cat="backend">
+          <div class="icon-tile"><svg class="i"><use href="#i-cpu"/></svg></div>
+          <h3>Oudluxe Commerce — Order &amp; Inventory Microservices</h3>
+          <p class="desc">Backend for my fragrance brand, Oudluxe, built as three Spring Boot microservices that talk through Kafka events. It takes orders from the online store, market booths, and wholesale, reserves stock so a bottle is never sold twice, prices orders in USD, JOD, and AED, and alerts me when a scent runs low.</p>
+          <ul class="tags"><li>Java</li><li>Spring Boot</li><li>Kafka</li><li>Microservices</li><li>Docker</li><li>JUnit</li></ul>
+          <div class="actions">
+            <a class="btn btn-ghost sm" href="https://github.com/Mazenfraihat/oudluxe-commerce" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-github"/></svg> GitHub</a>
+            <button class="btn btn-ghost sm" data-case><svg class="i sm"><use href="#i-file"/></svg> Case Study</button>
+          </div>
+          <template class="case">
+            <h4>Problem</h4><p>Oudluxe sells from one stock through three channels. When each channel tracks stock on its own, the same bottle can be sold twice, wholesale prices are done by hand, and low stock is noticed too late.</p>
+            <h4>How it works</h4>
+            <img src="assets/img/oudluxe-commerce-flow.jpg" alt="Sequence diagram of placing an order end to end" loading="lazy">
+            <p>The order service accepts an order and publishes an event. The inventory service reserves every item at once (all or nothing) and replies. The order is then confirmed or rejected, and the notification service tells the customer and owner. Each service owns its own data and keeps working if another one is down.</p>
+            <h4>What I did</h4><p>Built the three services, the Kafka event contracts, channel pricing, and live currency conversion with a 1-hour cache and a fallback when the rate API is down. Added a Hostinger store webhook and a demo script.</p>
+            <h4>Result</h4><p>154 passing tests, including end-to-end tests on an embedded Kafka and a test where two orders race for the last bottle and exactly one wins.</p>
+            <div class="modal-links">
+              <a class="btn btn-ghost sm" href="https://github.com/Mazenfraihat/oudluxe-commerce" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-github"/></svg> GitHub</a>
             </div>
           </template>
         </article>
 
         <!-- AI study -->
         <article class="card project reveal" data-cat="data">
-          <span class="badge-featured"><svg class="i xs"><use href="#i-star"/></svg> Featured</span>
           <div class="icon-tile"><svg class="i"><use href="#i-chart"/></svg></div>
           <h3>AI-Assisted Learning &amp; Student Performance — ML Study</h3>
           <p class="desc">End-to-end machine learning study examining how AI usage patterns relate to student academic performance. Designed the survey, collecting data from students worldwide; building the full pipeline — cleaning, exploratory analysis, and regression, random forest, and XGBoost models. Findings published through a video series.</p>
           <ul class="tags"><li>Machine Learning</li><li>Python</li><li>Data Analysis</li><li>Research</li></ul>
           <div class="actions">
+            <a class="btn btn-ghost sm" href="https://github.com/Mazenfraihat/ai-learning-study" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-github"/></svg> GitHub</a>
             <button class="btn btn-ghost sm" data-case><svg class="i sm"><use href="#i-file"/></svg> Case Study</button>
           </div>
           <template class="case">
@@ -356,11 +464,11 @@
         </div>
         <div class="card skill reveal">
           <div class="skill-head"><div class="icon-tile sm"><svg class="i"><use href="#i-library"/></svg></div><h3>Libraries &amp; Data</h3></div>
-          <ul class="tags"><li>NumPy</li><li>Pandas</li><li>PyTorch</li><li>scikit-learn</li></ul>
+          <ul class="tags"><li>NumPy</li><li>Pandas</li><li>PyTorch</li><li>scikit-learn</li><li>OpenCV</li><li>YOLOv8</li><li>Spring Boot</li><li>Flutter</li></ul>
         </div>
         <div class="card skill reveal">
           <div class="skill-head"><div class="icon-tile sm"><svg class="i"><use href="#i-wrench"/></svg></div><h3>Tools &amp; Platforms</h3></div>
-          <ul class="tags"><li>Git / GitHub</li><li>Cascade CMS</li><li>WordPress</li><li>Replit</li><li>Vercel</li><li>cPanel / Web Hosting</li><li>Claude</li><li>Supabase</li><li>Node.js / Express</li><li>Linux / SSH</li><li>Claude Code</li><li>Next.js</li><li>React</li><li>Tailwind CSS</li><li>ROS 2</li><li>PX4</li><li>Gazebo</li></ul>
+          <ul class="tags"><li>Git / GitHub</li><li>Cascade CMS</li><li>WordPress</li><li>Replit</li><li>Vercel</li><li>cPanel / Web Hosting</li><li>Claude</li><li>Supabase</li><li>Node.js / Express</li><li>Linux / SSH</li><li>Claude Code</li><li>Next.js</li><li>React</li><li>Tailwind CSS</li><li>ROS 2</li><li>PX4</li><li>Gazebo</li><li>Kafka</li><li>Docker</li><li>MicroPython / ESP32</li></ul>
         </div>
         <div class="card skill reveal">
           <div class="skill-head"><div class="icon-tile sm"><svg class="i"><use href="#i-globe"/></svg></div><h3>Domains</h3></div>
@@ -386,13 +494,13 @@
               <div><h3>Full-Stack Software Engineer Intern</h3><p class="org">LinkTech Solutions</p></div>
             </div>
             <ul class="bullets">
-              <li>Develop backend services and REST APIs using Node.js and Express for production client web applications, integrating Supabase (PostgreSQL) for authentication and data storage</li>
-              <li>Deploy applications from local development to production, configuring hosting, custom domains, and SSL for live client sites</li>
-              <li>Administer Linux servers over SSH, implementing security hardening and managing releases from the command line</li>
+              <li>Built backend services and REST APIs using Node.js and Express for production client web applications, integrating Supabase (PostgreSQL) for authentication and data storage</li>
+              <li>Deployed applications from local development to production, configuring hosting, custom domains, and SSL for live client sites</li>
+              <li>Administered Linux servers over SSH, implementing security hardening and managing releases from the command line</li>
             </ul>
           </div>
           <span class="tl-dot" aria-hidden="true"></span>
-          <p class="tl-date"><svg class="i xs"><use href="#i-calendar"/></svg> Jun 2026 – Present</p>
+          <p class="tl-date"><svg class="i xs"><use href="#i-calendar"/></svg> Jun 2026 – Sep 2026</p>
         </li>
         <li class="tl-item reveal">
           <div class="card tl-card">

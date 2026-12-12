@@ -329,3 +329,8 @@ html.dark .blob { opacity: .6; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- case study images + code ---------- */
+.modal-body img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border); margin: 8px 0 10px; background: #fff; }
+.modal-body pre { background: #0f1420; color: #e6e9f0; border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 10px 0 4px; font-size: 12.5px; line-height: 1.55; }
+.modal-body pre code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre; }
