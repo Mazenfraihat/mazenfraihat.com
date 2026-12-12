@@ -209,12 +209,12 @@
           </template>
         </article>
 
-        <!-- Drone Mapping (CS 4800) -->
+        <!-- Drone Mapping -->
         <article class="card project reveal" data-cat="robotics">
           <span class="badge-featured"><svg class="i xs"><use href="#i-star"/></svg> Featured</span>
           <div class="thumb"><img src="assets/img/drone-mapping.jpg" alt="Simulated drone camera and live 3D point-cloud map of a warehouse" loading="lazy" width="799" height="413"></div>
           <h3>Drone Mapping &amp; Localization (UAV SLAM)</h3>
-          <p class="desc">A drone that builds a live 3D map of a warehouse while tracking its own position. Built by an 11-person Scrum team in CS 4800 Software Engineering, with sprints, in-person stand-ups and GitHub project boards. I worked on the design and implementation of the PX4, Gazebo, ROS 2 and RTAB-Map stack. In scripted test flights, the map stayed within 0.25 m of the drone's true path, and all 4 runs passed.</p>
+          <p class="desc">A drone that builds a live 3D map of a warehouse while tracking its own position. Built by an 11-person Scrum team with sprints, in-person stand-ups and GitHub project boards. I worked on the design and implementation of the PX4, Gazebo, ROS 2 and RTAB-Map stack. In scripted test flights, the map stayed within 0.25 m of the drone's true path, and all 4 runs passed.</p>
           <ul class="tags"><li>ROS 2</li><li>PX4</li><li>Gazebo</li><li>SLAM</li><li>RTAB-Map</li><li>Scrum</li></ul>
           <div class="actions">
             <a class="btn btn-primary sm" href="https://www.youtube.com/watch?v=2Wa2oPD1i-g" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-external"/></svg> Demo Video</a>
@@ -239,9 +239,9 @@
         <!-- Spot -->
         <article class="card project reveal" data-cat="robotics data">
           <span class="badge-featured"><svg class="i xs"><use href="#i-star"/></svg> Featured</span>
-          <div class="thumb"><img src="assets/img/spot-live.jpg" alt="Spot's camera view with the whiteboard detected live" loading="lazy" width="580" height="462"></div>
+          <div class="thumb"><img src="assets/img/spot-robot.jpg" alt="Boston Dynamics Spot robot in a classroom" loading="lazy" width="560" height="315"></div>
           <h3>Spot Reads the Board</h3>
-          <p class="desc">I helped teach a Boston Dynamics Spot robot to read a whiteboard. Through its own camera, Spot finds the board, flattens it, cleans up the glare and reads the writing with OCR. Built by a 5-person team in CS 4190 Computer Vision. I built the core board detector, which found the board in 15 of 16 test shots, plus the test generator and the scoring tool the team used to compare every approach.</p>
+          <p class="desc">I helped teach a Boston Dynamics Spot robot to read a whiteboard. Through its own camera, Spot finds the board, flattens it, cleans up the glare and reads the writing with OCR. Built with a team of 5. I built the core board detector, which found the board in 15 of 16 test shots, plus the test generator and the scoring tool the team used to compare every approach.</p>
           <ul class="tags"><li>Computer Vision</li><li>Python</li><li>OpenCV</li><li>YOLOv8</li><li>OCR</li><li>Robotics</li></ul>
           <div class="actions">
             <a class="btn btn-primary sm" href="https://drive.google.com/file/d/1bykgLJWXtbQPesSHDFlup8vyMRNY3q08/view" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-external"/></svg> Demo Video</a>
@@ -253,7 +253,9 @@
             <h4>How it works</h4>
             <img src="assets/img/spot-pipeline.jpg" alt="Pipeline steps: find the board, flatten, fix lighting, find writing" loading="lazy">
             <p>Camera frame → find the board (edges, contours, and the whitest four-sided shape, with an optional YOLOv8 model) → flatten it with a homography warp → remove uneven lighting → find lines of writing → read them with Tesseract OCR.</p>
-            <h4>On Spot</h4>
+            <h4>Live on Spot's camera</h4>
+            <img src="assets/img/spot-live.jpg" alt="Spot's camera view with the whiteboard detected and Hello World written on it" loading="lazy">
+            <h4>Tested on real classrooms</h4>
             <img src="assets/img/spot.jpg" alt="Starter vs Mazen's detector vs final version on real classroom photos" loading="lazy">
             <h4>What I did</h4><p>Set up the repo and the shared starter pipeline, wrote a generator that renders test photos with known corners so every step can be scored exactly, wrote the evaluator, and built the whitest-shape detector.</p>
             <h4>Result</h4><p>My detector found the board in 15 of 16 test photos (30 of 32 unseen ones), up from 11 of 16 for the starter. The team's final version found it in 17 of 19 real classroom photos, and board detection runs live on Spot's camera. Glass boards with ceiling glare still fail.</p>
