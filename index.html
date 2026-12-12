@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
 
   <!-- Set theme before paint (no flash) -->
   <script>
@@ -179,17 +179,15 @@
       <div class="filters reveal" role="tablist" aria-label="Filter projects">
         <button class="chip-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
         <button class="chip-btn" data-filter="robotics" role="tab" aria-selected="false">Robotics</button>
-        <button class="chip-btn" data-filter="backend" role="tab" aria-selected="false">Backend</button>
-        <button class="chip-btn" data-filter="websites" role="tab" aria-selected="false">Websites</button>
-        <button class="chip-btn" data-filter="automation" role="tab" aria-selected="false">Automation</button>
-        <button class="chip-btn" data-filter="data" role="tab" aria-selected="false">Data/ML</button>
-        <button class="chip-btn" data-filter="theory" role="tab" aria-selected="false">CS Theory</button>
+        <button class="chip-btn" data-filter="software" role="tab" aria-selected="false">Software</button>
+        <button class="chip-btn" data-filter="web" role="tab" aria-selected="false">Web</button>
+        <button class="chip-btn" data-filter="ai" role="tab" aria-selected="false">AI &amp; Data</button>
       </div>
 
       <div class="projects-grid" id="projects-grid">
 
         <!-- RoboILM -->
-        <article class="card project reveal" data-cat="websites">
+        <article class="card project reveal" data-cat="web software">
           <span class="badge-featured"><svg class="i xs"><use href="#i-star"/></svg> Featured</span>
           <div class="thumb"><img src="assets/img/roboilm.png" alt="RoboILM platform homepage" loading="lazy" width="1470" height="956"></div>
           <h3>RoboILM</h3>
@@ -212,7 +210,7 @@
         <!-- Drone Mapping -->
         <article class="card project reveal" data-cat="robotics">
           <span class="badge-featured"><svg class="i xs"><use href="#i-star"/></svg> Featured</span>
-          <div class="thumb"><img src="assets/img/drone-mapping.jpg" alt="Simulated drone camera and live 3D point-cloud map of a warehouse" loading="lazy" width="799" height="413"></div>
+          <div class="thumb"><img src="assets/img/cover-drone-mapping.jpg" alt="Drone mapping and SLAM: 3D map of a warehouse and test results" loading="lazy" width="1280" height="720"></div>
           <h3>Drone Mapping &amp; Localization (UAV SLAM)</h3>
           <p class="desc">A drone that builds a live 3D map of a warehouse while tracking its own position. Built by an 11-person Scrum team with sprints, in-person stand-ups and GitHub project boards. I worked on the design and implementation of the PX4, Gazebo, ROS 2 and RTAB-Map stack. In scripted test flights, the map stayed within 0.25 m of the drone's true path, and all 4 runs passed.</p>
           <ul class="tags"><li>ROS 2</li><li>PX4</li><li>Gazebo</li><li>SLAM</li><li>RTAB-Map</li><li>Scrum</li></ul>
@@ -229,6 +227,7 @@
             <h4>Result</h4>
             <img src="assets/img/drone-results.jpg" alt="Sim flights scored against ground truth: 4 of 4 runs pass" loading="lazy">
             <p>Every simulated flight is scored automatically against ground truth. In 4 of 4 runs the map error stayed between 0.13 and 0.25 m (limit 0.35 m), with 99% of camera frames tracked. A flight recorder saves each flight and its map for replay.</p>
+            <h4>Before this</h4><p>I built PX4 from source, flew different vehicle types in Gazebo, and wrote a ROS 2 node in Python that uploads waypoint missions to the flight controller. Once a mission is uploaded, the drone flies the route on its own.</p>
             <div class="modal-links">
               <a class="btn btn-primary sm" href="https://www.youtube.com/watch?v=2Wa2oPD1i-g" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-external"/></svg> Demo Video</a>
               <a class="btn btn-ghost sm" href="https://github.com/ArnavSingh121/Proj_1" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-github"/></svg> GitHub</a>
@@ -237,9 +236,9 @@
         </article>
 
         <!-- Spot -->
-        <article class="card project reveal" data-cat="robotics data">
+        <article class="card project reveal" data-cat="robotics ai">
           <span class="badge-featured"><svg class="i xs"><use href="#i-star"/></svg> Featured</span>
-          <div class="thumb"><img src="assets/img/spot-robot.jpg" alt="Boston Dynamics Spot robot in a classroom" loading="lazy" width="560" height="315"></div>
+          <div class="thumb"><img src="assets/img/cover-spot.jpg" alt="Spot Reads the Board: Spot robot, live detection and pipeline" loading="lazy" width="1280" height="720"></div>
           <h3>Spot Reads the Board</h3>
           <p class="desc">I helped teach a Boston Dynamics Spot robot to read a whiteboard. Through its own camera, Spot finds the board, flattens it, cleans up the glare and reads the writing with OCR. Built with a team of 5. I built the core board detector, which found the board in 15 of 16 test shots, plus the test generator and the scoring tool the team used to compare every approach.</p>
           <ul class="tags"><li>Computer Vision</li><li>Python</li><li>OpenCV</li><li>YOLOv8</li><li>OCR</li><li>Robotics</li></ul>
@@ -253,6 +252,8 @@
             <h4>How it works</h4>
             <img src="assets/img/spot-pipeline.jpg" alt="Pipeline steps: find the board, flatten, fix lighting, find writing" loading="lazy">
             <p>Camera frame → find the board (edges, contours, and the whitest four-sided shape, with an optional YOLOv8 model) → flatten it with a homography warp → remove uneven lighting → find lines of writing → read them with Tesseract OCR.</p>
+            <h4>The robot</h4>
+            <img src="assets/img/spot-robot.jpg" alt="Boston Dynamics Spot robot in a classroom" loading="lazy">
             <h4>Live on Spot's camera</h4>
             <img src="assets/img/spot-live.jpg" alt="Spot's camera view with the whiteboard detected and Hello World written on it" loading="lazy">
             <h4>Tested on real classrooms</h4>
@@ -267,9 +268,9 @@
         </article>
 
         <!-- RoboILM App -->
-        <article class="card project reveal" data-cat="robotics">
+        <article class="card project reveal" data-cat="robotics software">
           <span class="badge-featured"><svg class="i xs"><use href="#i-star"/></svg> Featured</span>
-          <div class="thumb"><img src="assets/img/roboilm-app.jpg" alt="Roboilm app on Google Play" loading="lazy" width="1024" height="500"></div>
+          <div class="thumb"><img src="assets/img/cover-roboilm-app.jpg" alt="RoboILM app block-coding screen, 3D build and ESP32 firmware" loading="lazy" width="1280" height="720"></div>
           <h3>RoboILM App + ESP32 Robot</h3>
           <p class="desc">Kids drag code blocks on a phone, and a real robot moves. I built the whole chain: a Flutter app live on Google Play, with lessons, 3D build-alongs, quizzes, games and a teacher dashboard, plus the MicroPython firmware on the ESP32 that runs the kids' code over Bluetooth and installs safe over-the-air updates.</p>
           <ul class="tags"><li>Flutter</li><li>Dart</li><li>Supabase</li><li>MicroPython</li><li>ESP32</li><li>Bluetooth LE</li></ul>
@@ -280,7 +281,7 @@
           <template class="case">
             <h4>Problem</h4><p>Kids in RoboILM classes needed one place to follow lessons and then actually program a real robot, without typing code or installing anything on a laptop.</p>
             <h4>The app</h4>
-            <img src="assets/img/roboilm-app-screens.jpg" alt="App screens: lesson path, 3D build, game, quiz" loading="lazy">
+            <img src="assets/img/roboilm-app-screens.jpg" alt="App screens: block coding, lesson path, 3D build, game" loading="lazy">
             <p>Built in Flutter with Riverpod and Supabase. It has lesson paths, 3D step-by-step builds, quizzes, mini-games, Blockly block coding, and a teacher dashboard with class join codes. Lessons are bundled so the app works offline.</p>
             <h4>The firmware</h4><p>MicroPython on the ESP32. The app sends code over a Bluetooth UART link; the board runs it and can stop instantly mid-program. Updates install over Bluetooth into two slots (A/B), so a bad update rolls back. One script flashes a whole batch of kit boards.</p>
 <pre><code># rb_ble.py - Bluetooth link between the app and the robot
@@ -306,7 +307,7 @@ class Link:
         </article>
 
         <!-- LLM Gateway -->
-        <article class="card project reveal" data-cat="backend">
+        <article class="card project reveal" data-cat="software ai">
           <div class="thumb"><img src="assets/img/llm-gateway.jpg" alt="LLM Gateway one-pager" loading="lazy" width="1600" height="900"></div>
           <h3>LLM Gateway</h3>
           <p class="desc">One API in front of many AI models. For each request, it picks the cheapest, fastest or smartest model, switches to another one automatically when a model goes down, and enforces API keys, rate limits and spending budgets. Built in Java 25 and Spring Boot 4 with 10 design patterns and 75 automated tests.</p>
@@ -329,8 +330,8 @@ class Link:
         </article>
 
         <!-- Oudluxe Commerce -->
-        <article class="card project reveal" data-cat="backend">
-          <div class="icon-tile"><svg class="i"><use href="#i-cpu"/></svg></div>
+        <article class="card project reveal" data-cat="software">
+          <div class="thumb"><img src="assets/img/cover-oudluxe-commerce.jpg" alt="Oudluxe Commerce: order flow across three microservices" loading="lazy" width="1280" height="720"></div>
           <h3>Oudluxe Commerce — Order &amp; Inventory Microservices</h3>
           <p class="desc">Backend that makes sure my fragrance brand never sells the same bottle twice. Three Spring Boot microservices talk over Kafka to take orders from the web store, market booths and wholesale. They reserve stock all at once, price orders in USD, JOD and AED, and alert me when a scent runs low. 154 tests, including one where two buyers race for the last bottle and exactly one wins.</p>
           <ul class="tags"><li>Java</li><li>Spring Boot</li><li>Kafka</li><li>Microservices</li><li>Docker</li><li>JUnit</li></ul>
@@ -353,27 +354,9 @@ class Link:
           </template>
         </article>
 
-        <!-- Drone -->
-        <article class="card project reveal" data-cat="robotics automation">
-          <div class="icon-tile"><svg class="i"><use href="#i-plane"/></svg></div>
-          <h3>Autonomous Drone Missions (PX4 + ROS 2)</h3>
-          <p class="desc">Autonomous drone mission system built on the PX4 flight stack. Built PX4 SITL from source, simulated multiple vehicle types across Gazebo worlds, connected QGroundControl over MAVLink, and integrated MAVROS with ROS 2 Humble. Wrote a ROS 2 mission-upload node in Python that pushes waypoint missions to the flight controller — once uploaded, the aircraft flies the route autonomously with no human input.</p>
-          <ul class="tags"><li>ROS 2</li><li>PX4</li><li>MAVLink</li><li>Gazebo</li><li>Python</li><li>Robotics</li></ul>
-          <div class="actions">
-            <button class="btn btn-ghost sm" data-case>
-              <svg class="i sm"><use href="#i-file"/></svg> Case Study
-            </button>
-          </div>
-          <template class="case">
-            <h4>Problem</h4><p>Autonomous flight systems require reliable coordination between simulation, flight-control software, ground-station tools, and mission code.</p>
-            <h4>What I did</h4><p>Built PX4 SITL from source, simulated multiple vehicle types across Gazebo worlds, connected QGroundControl over MAVLink, integrated MAVROS with ROS 2 Humble, and wrote a Python mission-upload node for waypoint missions.</p>
-            <h4>Result</h4><p>A complete simulated mission workflow where waypoint missions upload to the flight controller and the aircraft flies the route autonomously with no human input.</p>
-          </template>
-        </article>
-
         <!-- AI study -->
-        <article class="card project reveal" data-cat="data">
-          <div class="icon-tile"><svg class="i"><use href="#i-chart"/></svg></div>
+        <article class="card project reveal" data-cat="ai">
+          <div class="thumb"><img src="assets/img/cover-ai-study.jpg" alt="AI use vs GPA: average GPA by how often students verify AI answers" loading="lazy" width="1280" height="720"></div>
           <h3>AI-Assisted Learning &amp; Student Performance — ML Study</h3>
           <p class="desc">End-to-end machine learning study examining how AI usage patterns relate to student academic performance. Designed the survey, collecting data from students worldwide; building the full pipeline — cleaning, exploratory analysis, and regression, random forest, and XGBoost models. Findings published through a video series.</p>
           <ul class="tags"><li>Machine Learning</li><li>Python</li><li>Data Analysis</li><li>Research</li></ul>
@@ -389,7 +372,7 @@ class Link:
         </article>
 
         <!-- Data & Automation -->
-        <article class="card project reveal" data-cat="automation data">
+        <article class="card project reveal" data-cat="ai software">
           <div class="thumb"><img src="assets/img/data-automation.png" alt="Data and automation workflow visualization" loading="lazy" width="1408" height="768"></div>
           <h3>Data &amp; Automation Systems</h3>
           <p class="desc">Built automated email workflows and managed a 6,000+ record client database at West Covina Pain Management Center. Replaced a manual weekly outreach process with an automated reminder system, cutting the work from hours to seconds, and maintained data accuracy and consistency through structured entry and ongoing quality checks.</p>
@@ -405,8 +388,8 @@ class Link:
         </article>
 
         <!-- BroncoBoard -->
-        <article class="card project reveal" data-cat="websites">
-          <div class="icon-tile"><svg class="i"><use href="#i-briefcase"/></svg></div>
+        <article class="card project reveal" data-cat="web software">
+          <div class="thumb"><img src="assets/img/cover-broncoboard.jpg" alt="BroncoBoard job board, student and recruiter views" loading="lazy" width="1280" height="720"></div>
           <h3>BroncoBoard — CPP Job Board</h3>
           <p class="desc">Job board built with CPP's Software Engineering Association (SEA) helping Cal Poly Pomona students find roles with clear pay, role, and deadline information. Built both frontend and backend, including login/signup, job listings, and a recruiter side for posting jobs and reviewing applicants.</p>
           <ul class="tags"><li>Full-Stack</li><li>Node.js</li><li>Express</li><li>MySQL</li><li>Tailwind</li><li>Team Project</li></ul>
@@ -421,31 +404,41 @@ class Link:
         </article>
 
         <!-- Client websites -->
-        <article class="card project reveal" data-cat="websites">
-          <div class="icon-tile"><svg class="i"><use href="#i-layout"/></svg></div>
+        <article class="card project reveal" data-cat="web">
+          <div class="thumb"><img src="assets/img/cover-client-sites.jpg" alt="Four live client and product websites" loading="lazy" width="1280" height="720"></div>
           <h3>Client &amp; Product Websites</h3>
-          <p class="desc">Designed, built, and shipped production websites for real clients and my own brand — MLC School (K–8 private school), Habibis Auto (digital-first dealership with structured inventory listings and SEO), and Oudluxe (premium fragrance e-commerce). Each delivered end-to-end: design, build, deployment, custom domain, and SSL.</p>
+          <p class="desc">Four live websites for real businesses: a private school, a car dealership, a mobile detailing service and my own fragrance brand. I took each one from design to launch, including the build, deployment, custom domain and SSL.</p>
           <ul class="tags"><li>Web Development</li><li>UI/UX</li><li>E-commerce</li><li>SEO</li><li>Deployment</li></ul>
           <div class="actions">
             <a class="btn btn-ghost sm" href="https://mlcschool.net/" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-external"/></svg> MLC School</a>
             <a class="btn btn-ghost sm" href="https://habibisauto.com/" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-external"/></svg> Habibis Auto</a>
             <a class="btn btn-ghost sm" href="https://oudluxe.com/" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-external"/></svg> Oudluxe</a>
+            <a class="btn btn-ghost sm" href="https://detailingautoglo.com/" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-external"/></svg> Auto Glo</a>
             <button class="btn btn-ghost sm" data-case><svg class="i sm"><use href="#i-file"/></svg> Case Study</button>
           </div>
           <template class="case">
-            <h4>Problem</h4><p>Real clients and small brands need production websites that communicate trust, support their goals, and remain usable after launch.</p>
-            <h4>What I did</h4><p>Designed, built, and shipped MLC School, Habibis Auto, and Oudluxe websites across private education, automotive inventory, and premium fragrance e-commerce.</p>
-            <h4>Result</h4><p>Delivered three end-to-end web projects covering design, build, deployment, custom domains, and SSL.</p>
-            <div class="modal-links">
-              <a class="btn btn-ghost sm" href="https://mlcschool.net/" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-external"/></svg> MLC School</a>
-              <a class="btn btn-ghost sm" href="https://habibisauto.com/" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-external"/></svg> Habibis Auto</a>
-              <a class="btn btn-ghost sm" href="https://oudluxe.com/" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-external"/></svg> Oudluxe</a>
-            </div>
+            <h4>Problem</h4><p>Small businesses need websites that look trustworthy, load fast, show up in search, and keep working after launch.</p>
+            <h4>Oudluxe</h4>
+            <img src="assets/img/site-oudluxe.jpg" alt="Oudluxe homepage" loading="lazy">
+            <p>E-commerce store for my own Arabian fragrance brand. I built the item, pricing and inventory dashboard myself on Supabase. <em>Hostinger · Supabase</em></p>
+            <div class="modal-links" style="margin-top:8px;padding-top:0;border-top:0"><a class="btn btn-ghost sm" href="https://oudluxe.com/" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-external"/></svg> Visit oudluxe.com</a></div>
+            <h4>MLC School</h4>
+            <img src="assets/img/site-mlc.jpg" alt="MLC School homepage" loading="lazy">
+            <p>Website for a K–8 private school, with programs, enrollment, events and donations. <em>Website build · deployment</em></p>
+            <div class="modal-links" style="margin-top:8px;padding-top:0;border-top:0"><a class="btn btn-ghost sm" href="https://mlcschool.net/" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-external"/></svg> Visit mlcschool.net</a></div>
+            <h4>Auto Glo Mobile Detailing</h4>
+            <img src="assets/img/site-autoglo.jpg" alt="Auto Glo Mobile Detailing homepage" loading="lazy">
+            <p>Booking-focused site for a mobile car detailing business, with services, reviews and quotes. <em>Next.js · TypeScript · Tailwind CSS</em></p>
+            <div class="modal-links" style="margin-top:8px;padding-top:0;border-top:0"><a class="btn btn-ghost sm" href="https://detailingautoglo.com/" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-external"/></svg> Visit detailingautoglo.com</a></div>
+            <h4>786 Habibis Auto</h4>
+            <img src="assets/img/site-habibi.jpg" alt="786 Habibis Auto homepage" loading="lazy">
+            <p>Website for a used-car dealership, with inventory listings and SEO. <em>HTML · CSS · JavaScript</em></p>
+            <div class="modal-links" style="margin-top:8px;padding-top:0;border-top:0"><a class="btn btn-ghost sm" href="https://habibisauto.com/" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-external"/></svg> Visit habibisauto.com</a></div>
           </template>
         </article>
 
         <!-- Linear Regression -->
-        <article class="card project reveal" data-cat="data">
+        <article class="card project reveal" data-cat="ai">
           <div class="thumb"><img src="assets/img/linear-regression.png" alt="Linear regression plot in R" loading="lazy" width="1068" height="938"></div>
           <h3>Linear Regression Analysis</h3>
           <p class="desc">Machine learning project analyzing relationships like Horsepower vs Engine Size using R with linear and quadratic model comparisons.</p>
@@ -465,7 +458,7 @@ class Link:
         </article>
 
         <!-- Automata -->
-        <article class="card project reveal" data-cat="theory">
+        <article class="card project reveal" data-cat="software">
           <div class="thumb"><img src="assets/img/automata.png" alt="Automata recognizer terminal output" loading="lazy" width="1480" height="1058"></div>
           <h3>Automata Recognizer</h3>
           <p class="desc">Python implementation of automata theory with state transitions, file parsing, and acceptance testing for formal languages.</p>
@@ -529,13 +522,13 @@ class Link:
               <div><h3>Full-Stack Software Engineer Intern</h3><p class="org">LinkTech Solutions</p></div>
             </div>
             <ul class="bullets">
-              <li>Built backend services and REST APIs using Node.js and Express for production client web applications, integrating Supabase (PostgreSQL) for authentication and data storage</li>
-              <li>Deployed applications from local development to production, configuring hosting, custom domains, and SSL for live client sites</li>
-              <li>Administered Linux servers over SSH, implementing security hardening and managing releases from the command line</li>
+              <li>Develop backend services and REST APIs using Node.js and Express for production client web applications, integrating Supabase (PostgreSQL) for authentication and data storage</li>
+              <li>Deploy applications from local development to production, configuring hosting, custom domains, and SSL for live client sites</li>
+              <li>Administer Linux servers over SSH, implementing security hardening and managing releases from the command line</li>
             </ul>
           </div>
           <span class="tl-dot" aria-hidden="true"></span>
-          <p class="tl-date"><svg class="i xs"><use href="#i-calendar"/></svg> Jun 2026 – Sep 2026</p>
+          <p class="tl-date"><svg class="i xs"><use href="#i-calendar"/></svg> Jun 2026 – Present</p>
         </li>
         <li class="tl-item reveal">
           <div class="card tl-card">
@@ -653,7 +646,6 @@ class Link:
           <a class="btn btn-ghost bordered sm" href="https://github.com/Mazenfraihat" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-github"/></svg> GitHub</a>
           <a class="btn btn-ghost bordered sm" href="Mazen_Fraihat_Resume.pdf" download><svg class="i sm"><use href="#i-download"/></svg> Download Resume</a>
         </div>
-        <p class="muted small open-to">Open to software engineering internships and full-time roles starting 2027.</p>
       </div>
     </div>
   </section>
