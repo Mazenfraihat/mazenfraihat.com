@@ -340,7 +340,7 @@ class Link:
         <!-- Oudluxe Commerce -->
         <article class="card project reveal" data-cat="featured software">
           <span class="badge-featured"><svg class="i xs"><use href="#i-star"/></svg> Featured</span>
-          <div class="thumb"><img src="assets/img/oudluxe-bottles.jpg" alt="Oudluxe perfume bottles" loading="lazy" width="1372" height="772"></div>
+          <div class="thumb"><img src="assets/img/oudluxe-commerce-code.jpg" alt="Race-condition test: two buyers, one bottle, exactly one wins; 154 tests passing" loading="lazy" width="1280" height="720"></div>
           <h3>Oudluxe Commerce — Order &amp; Inventory Microservices</h3>
           <p class="desc">Backend that makes sure my fragrance brand never sells the same bottle twice. Three Spring Boot microservices talk over Kafka to take orders from the web store, market booths and wholesale. They reserve stock all at once, price orders in USD, JOD and AED, and alert me when a scent runs low. 154 tests, including one where two buyers race for the last bottle and exactly one wins.</p>
           <ul class="tags"><li>Java</li><li>Spring Boot</li><li>Kafka</li><li>Microservices</li><li>Docker</li><li>JUnit</li></ul>
@@ -350,6 +350,7 @@ class Link:
             <button class="btn btn-ghost sm" data-case><svg class="i sm"><use href="#i-file"/></svg> Case Study</button>
           </div>
           <template class="case">
+            <img src="assets/img/oudluxe-bottles.jpg" alt="Oudluxe perfume bottles" loading="lazy">
             <img src="assets/img/cover-oudluxe-commerce.jpg" alt="Oudluxe Commerce overview: order flow across three microservices" loading="lazy">
             <h4>Problem</h4><p>Oudluxe sells from one stock through three channels. When each channel tracks stock on its own, the same bottle can be sold twice, wholesale prices are done by hand, and low stock is noticed too late.</p>
             <h4>How it works</h4>
