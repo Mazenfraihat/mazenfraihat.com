@@ -301,7 +301,11 @@ class Link:
         data = (msg + "\n").encode()
         for i in range(0, len(data), 20):  # BLE packets are 20 bytes
             self._ble.gatts_notify(self.conn, self._tx, data[i:i + 20])</code></pre>
-            <h4>Result</h4><p>Version 1.0.2 is live on Google Play, and the firmware runs on the kit boards. The 3D-designed robot body is still a prototype.</p>
+            <h4>The robot (prototype)</h4>
+            <img src="assets/img/roboilm-robot-layout.jpg" alt="Roboilm robot layout: brain board, battery, encoder motors, sensors and LEGO-hole chassis" loading="lazy">
+            <p>I'm designing my own robot around a custom RoboILM brain board (ESP32-S3, now on rev 2) with a motor driver, gyroscope, RGB LED and buzzer. The body is 3D-printed: a chassis with LEGO Technic holes so kids can add their own builds, motor clamps, a top cover and a mascot face over the distance sensor.</p>
+            <img src="assets/img/roboilm-3d-parts.jpg" alt="3D-printed parts: chassis, top cover and mascot face" loading="lazy">
+            <h4>Result</h4><p>Version 1.0.2 is live on Google Play, and the firmware runs on the kit boards. The custom board and 3D-printed body are still prototypes.</p>
             <div class="modal-links">
               <a class="btn btn-primary sm" href="https://play.google.com/store/apps/details?id=com.roboilm.app" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-external"/></svg> Google Play</a>
             <a class="btn btn-ghost sm" href="https://www.linkedin.com/feed/update/urn:li:activity:7535444318099066880/" target="_blank" rel="noopener"><svg class="i sm"><use href="#i-linkedin"/></svg> Demo Video</a>
@@ -540,7 +544,7 @@ class Link:
             </ul>
           </div>
           <span class="tl-dot" aria-hidden="true"></span>
-          <p class="tl-date"><svg class="i xs"><use href="#i-calendar"/></svg> Founder · Present</p>
+          <p class="tl-date"><svg class="i xs"><use href="#i-calendar"/></svg> 2024 – Present</p>
         </li>
         <li class="tl-item reveal">
           <div class="card tl-card">
